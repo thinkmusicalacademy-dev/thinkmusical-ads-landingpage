@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Request Received | Think Musical</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Tag Manager (Head snippet goes here in Phase 2) -->
+</head>
+<body data-page="thank-you">
+  <!-- Google Tag Manager (noscript snippet goes here in Phase 2) -->
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name">Think Musical</span>
+        <span class="brand-tagline">Learn. Play. Inspire.</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="simple-wrap" style="text-align:center;">
+      <span class="badge">Request Confirmed</span>
+      <h1 id="ty-heading">Thank You! Your Free Demo Request Is In.</h1>
+      <p id="ty-text">
+        We have received your details and will call or WhatsApp you shortly to confirm your preferred demo class time at our Poonam Nagar, Andheri East studio.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:24px;">
+        <a id="ty-wa" href="https://wa.me/918149784158" class="btn btn-whatsapp" target="_blank" rel="noopener">Message on WhatsApp Now</a>
+        <a href="tel:+918149784158" class="btn btn-outline">Call 81497 84158</a>
+        <a href="index.html" class="btn btn-outline">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var name = sessionStorage.getItem("tm_lead_name");
+      var inst = sessionStorage.getItem("tm_lead_instrument");
+      var ref = sessionStorage.getItem("tm_lead_ref") || "FORM";
+      if (name) {
+        document.getElementById("ty-heading").textContent =
+          "Thank You, " + name + "! Your Free Demo Request Is In.";
+      }
+      if (inst) {
+        document.getElementById("ty-text").textContent =
+          "We received your " +
+          inst +
+          " demo request and will reach out shortly to confirm your slot. Want to pick a time right away? Tap WhatsApp below.";
+      }
+      var msg =
+        "Hi Think Musical, I just submitted the demo form" +
+        (inst ? " for " + inst : "") +
+        " and would like to confirm my slot. [Ref: " +
+        ref +
+        "]";
+      document
+        .getElementById("ty-wa")
+        .setAttribute(
+          "href",
+          "https://wa.me/918149784158?text=" + encodeURIComponent(msg)
+        );
+    })();
+  </script>
+</body>
+</html>

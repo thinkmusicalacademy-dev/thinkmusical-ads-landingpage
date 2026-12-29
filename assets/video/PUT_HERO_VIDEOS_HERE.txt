@@ -1,0 +1,1 @@
+Put hero-index.mp4, hero-guitar.mp4, hero-piano.mp4 (and optional card-progress.mp4) here.

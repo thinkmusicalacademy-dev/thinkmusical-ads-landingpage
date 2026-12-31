@@ -23,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-  <!-- Minimal Header -->
+  <!-- Non-Sticky Minimal Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="wordmark" aria-label="Think Musical Home">
@@ -38,7 +38,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </header>
 
   <main>
-    <!-- Hero Top Fold -->
+    <!-- 1. Hero Top Fold -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -55,7 +55,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li><span class="dot-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Keyboards provided in class.</span></li>
           </ul>
 
-          <a href="#book" class="btn btn-lg btn-primary auto-desktop">Book a Free Trial Class</a>
+          <a href="#book" id="heroCta" class="btn btn-lg btn-pill btn-primary auto-desktop">Book a Free Trial Class</a>
         </div>
 
         <div class="hero-media focus-right">
@@ -69,145 +69,277 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- 4 Focused Sticky Stacking Cards (One Point Each) -->
-    <section class="section section-soft">
-      <div class="container">
-        <h2 class="section-title">Inside the program</h2>
-        <p class="section-lead">Four things built into every course level.</p>
+    <div class="wave-sep wave-to-band" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,28 C360,52 1080,0 1440,28 L1440,48 L0,48 Z"/></svg>
+  </div>
 
-        <div class="stack-list">
-          <article class="stack-card" style="--idx:0;">
-            <div class="stack-card-media">
-              <img src="assets/img/card-syllabus-piano.png" alt="Think Musical Level 1 Piano course syllabus" loading="lazy">
-            </div>
-            <div class="stack-card-body">
-              <span class="card-num">01</span>
-              <h3>A clear, step-by-step syllabus</h3>
-              <p>Every lesson follows a planned order from foundational basics to complete songs.</p>
-            </div>
-          </article>
+    <!-- 2. Inside the Program — Scroll-Driven Horizontal Glide (4 Tall Cards) -->
+    <section class="program-band" id="programSection">
+      <div class="hscroll-pin-zone" id="programPinZone">
+        <div class="hscroll-sticky">
+          <div class="container program-head">
+            <h2 class="section-title">Inside the program</h2>
+            <p class="section-lead">Four things built into every course level.</p>
+          </div>
 
-          <article class="stack-card" style="--idx:1;">
-            <div class="stack-card-media">
-              <img src="assets/img/card-notes-piano.png" alt="Spaced color-coded piano lesson sheet preview" loading="lazy">
-            </div>
-            <div class="stack-card-body">
-              <span class="card-num">02</span>
-              <h3>Notes built for our classes</h3>
-              <p>Spaced, color-coded sheets designed in-house by our teachers so every line is easy to read.</p>
-            </div>
-          </article>
+          <div class="hscroll-viewport" id="programViewport">
+            <div class="hscroll-track" id="programTrack">
+              <article class="program-card">
+                <div class="program-card-media">
+                  <img src="assets/img/card-syllabus-piano.png" alt="Think Musical Level 1 Piano course syllabus" loading="lazy">
+                </div>
+                <div class="program-card-body">
+                  <span class="card-num">01</span>
+                  <h3>A clear, step-by-step syllabus</h3>
+                  <p>Every lesson follows a planned order from foundational basics to complete songs.</p>
+                </div>
+              </article>
 
-          <article class="stack-card" style="--idx:2;">
-            <div class="stack-card-media wa-media-slot use-mock">
-            <video autoplay muted loop playsinline preload="none">
-              <source src="assets/video/card-progress.mp4" type="video/mp4">
-              <source src="assets/video/card-progress.mov">
-            </video>
-            <div class="wa-mock" aria-label="Example WhatsApp reminders, session score, and monthly report">
-              <div class="wa-mock-header">
-                <strong>Think Musical</strong>
-                <span>WhatsApp updates</span>
+              <article class="program-card">
+                <div class="program-card-media">
+                  <img src="assets/img/card-notes-piano.png" alt="Spaced color-coded piano lesson sheet preview" loading="lazy">
+                </div>
+                <div class="program-card-body">
+                  <span class="card-num">02</span>
+                  <h3>Notes built for our classes</h3>
+                  <p>Spaced, color-coded sheets designed in-house by our teachers so every line is easy to read.</p>
+                </div>
+              </article>
+
+              <article class="program-card">
+                <div class="program-card-media wa-media-slot use-mock">
+              <video autoplay muted loop playsinline preload="none">
+                <source src="assets/video/card-progress.mp4" type="video/mp4">
+                <source src="assets/video/card-progress.mov">
+              </video>
+              <div class="wa-mock" aria-label="Example WhatsApp reminders, session score, and monthly report">
+                <div class="wa-mock-header">
+                  <strong>Think Musical</strong>
+                  <span>WhatsApp</span>
+                </div>
+                <div class="wa-bubble">
+                  <span class="wa-bubble-label">Class Reminder</span>
+                  <span class="wa-bubble-text">Session tomorrow at 6:00 PM at the studio.</span>
+                  <span class="wa-bubble-meta">5:00 PM <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                </div>
+                <div class="wa-bubble">
+                  <span class="wa-bubble-label">Session Score</span>
+                  <span class="wa-bubble-text">Today's class score: 18 / 20 points.</span>
+                  <span class="wa-bubble-meta">7:00 PM <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                </div>
+                <div class="wa-bubble">
+                  <span class="wa-bubble-label">Monthly Report</span>
+                  <span class="wa-bubble-text">Punctuality &amp; progress summary ready.</span>
+                  <span class="wa-bubble-meta">Month End <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                </div>
               </div>
-              <div class="wa-bubble">
-                <span class="wa-bubble-label">Class Reminder</span>
-                <span class="wa-bubble-text">Session tomorrow at 6:00 PM at the studio.</span>
-                <span class="wa-bubble-meta">5:00 PM <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-              </div>
-              <div class="wa-bubble">
-                <span class="wa-bubble-label">Session Score</span>
-                <span class="wa-bubble-text">Today's class score: 18 / 20 points.</span>
-                <span class="wa-bubble-meta">7:00 PM <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-              </div>
-              <div class="wa-bubble">
-                <span class="wa-bubble-label">Monthly Report</span>
-                <span class="wa-bubble-text">Punctuality, task completion, and progress summary.</span>
-                <span class="wa-bubble-meta">Month End <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-              </div>
+            </div>
+                <div class="program-card-body">
+                  <span class="card-num">03</span>
+                  <h3>Reminders, scores, and monthly reports</h3>
+                  <p>Receive class reminders, a point score after every session, and a monthly progress report on WhatsApp.</p>
+                </div>
+              </article>
+
+              <article class="program-card">
+                <div class="program-card-media">
+                  <img src="assets/img/card-certificate.png" alt="Think Musical course level completion certificate" loading="lazy">
+                </div>
+                <div class="program-card-body">
+                  <span class="card-num">04</span>
+                  <h3>Certificate of completion</h3>
+                  <p>Students earn a Think Musical certificate after completing each level.</p>
+                </div>
+              </article>
             </div>
           </div>
-            <div class="stack-card-body">
-              <span class="card-num">03</span>
-              <h3>Reminders, scores, and monthly reports</h3>
-              <p>Receive class reminders, a point score after every session, and a monthly progress report on WhatsApp.</p>
-            </div>
-          </article>
 
-          <article class="stack-card" style="--idx:3;">
-            <div class="stack-card-media">
-              <img src="assets/img/card-certificate.png" alt="Think Musical course level completion certificate" loading="lazy">
+          <div class="container">
+            <div class="hscroll-dots" aria-hidden="true">
+              <span class="hscroll-dot active"></span>
+              <span class="hscroll-dot"></span>
+              <span class="hscroll-dot"></span>
+              <span class="hscroll-dot"></span>
             </div>
-            <div class="stack-card-body">
-              <span class="card-num">04</span>
-              <h3>Certificate of completion</h3>
-              <p>Students earn a Think Musical certificate after completing each level.</p>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Student Performance Clips (Blank black placeholders ready for YouTube IDs in app.js) -->
-    <section class="section" id="studentClipsSection">
+    <div class="wave-sep wave-to-page" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,20 C420,48 1020,0 1440,24 L1440,48 L0,48 Z"/></svg>
+  </div>
+
+    <!-- 3. What Happens in the Trial — Winding Scroll-Draw Path -->
+    <section class="section" id="trialSection">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">What happens in the trial</h2>
+          <p class="section-lead">Leave with real progress on Day 1.</p>
+        </div>
+
+        <div class="journey-wrap" id="trialJourney">
+          <svg class="journey-svg" viewBox="0 0 400 860" preserveAspectRatio="none" aria-hidden="true">
+            <path class="journey-path-base" d="M 320 20 C 200 18, 195 100, 200 160 C 208 245, 318 250, 312 180 C 306 112, 200 185, 200 320 L 200 580 C 200 695, 338 715, 324 640 C 310 572, 200 660, 200 840"/>
+            <path class="journey-path-active" id="journeyPathActive" d="M 320 20 C 200 18, 195 100, 200 160 C 208 245, 318 250, 312 180 C 306 112, 200 185, 200 320 L 200 580 C 200 695, 338 715, 324 640 C 310 572, 200 660, 200 840"/>
+          </svg>
+
+          <div class="journey-steps">
+            <article class="journey-step step-left">
+              <span class="journey-node" aria-hidden="true">01</span>
+              <div class="journey-card">
+                <div class="journey-thumb">
+                  <img src="assets/img/trial-intro-piano.jpg" alt="Keyboard layout and hand posture overview" loading="lazy">
+                </div>
+                <h3>Overview of the instrument</h3>
+                <p>Posture, grip, and essential terms explained simply.</p>
+                <span class="journey-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 12l1.8 1.8 3.5-3.8"/></svg><span>Basics covered</span></span>
+              </div>
+            </article>
+
+            <article class="journey-step step-right">
+              <span class="journey-node" aria-hidden="true">02</span>
+              <div class="journey-card">
+                <div class="journey-thumb">
+                  <img src="assets/img/trial-exercise-piano.png" alt="Day 1 piano melody finger guide" loading="lazy">
+                </div>
+                <h3>First song or exercise</h3>
+                <p>Hands-on playing using our printed notes.</p>
+                <span class="journey-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Hands-on playing</span></span>
+              </div>
+            </article>
+
+            <article class="journey-step step-left">
+              <span class="journey-node" aria-hidden="true">03</span>
+              <div class="journey-card">
+                <div class="journey-thumb">
+                  <img src="assets/img/trial-roadmap.png" alt="Custom 6-month musical roadmap preview" loading="lazy">
+                </div>
+                <h3>Custom 6-month roadmap</h3>
+                <p>A personal plan designed around the song you want to play.</p>
+                <span class="journey-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg><span>Roadmap ready</span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="journey-cta-wrap">
+          <a href="#book" class="btn btn-lg btn-pill btn-primary">
+            <span>Get Your 6-Month Roadmap</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-sep wave-to-band" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,28 C360,52 1080,0 1440,28 L1440,48 L0,48 Z"/></svg>
+  </div>
+
+    <!-- 4. Student Performance Clips (Tall Cards + Prev/Next Arrows) -->
+    <section class="section section-band" id="studentClipsSection">
       <div class="container">
         <h2 class="section-title">Hear our students play</h2>
         <p class="section-lead">Short clips from regular studio classes.</p>
-        <div class="video-strip" id="studentClipsGrid">
-        <article class="yt-card" data-yt-key="believer_duet">
-          <div class="yt-frame is-placeholder" role="button" aria-disabled="true" aria-label="Play Believer — Keyboard & Guitar Duet">
-            <img src="assets/img/video-placeholder.png" alt="Believer — Keyboard & Guitar Duet" loading="lazy">
-            <span class="yt-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+
+        <div class="perf-carousel" id="studentClipsGrid">
+        <article class="perf-card" data-yt-key="believer_duet">
+          <div class="perf-frame is-placeholder" role="button" aria-disabled="true" aria-label="Play Believer Duet">
+            <img src="assets/img/video-placeholder-tall.png" alt="Believer Duet" loading="lazy">
+            <div class="perf-overlay">
+              <div class="perf-meta">
+                <span class="perf-badge">Studio Duet</span>
+                <h3 class="perf-title">Believer Duet</h3>
+                <p class="perf-sub">Keyboard & guitar students playing live</p>
+              </div>
+              <span class="perf-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+            </div>
           </div>
-          <div class="yt-caption">Believer — Keyboard & Guitar Duet</div>
         </article>
-        <article class="yt-card" data-yt-key="kids_keyboard">
-          <div class="yt-frame is-placeholder" role="button" aria-disabled="true" aria-label="Play 4-Student Keyboard Class">
-            <img src="assets/img/video-placeholder.png" alt="4-Student Keyboard Class" loading="lazy">
-            <span class="yt-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+        <article class="perf-card" data-yt-key="kids_keyboard">
+          <div class="perf-frame is-placeholder" role="button" aria-disabled="true" aria-label="Play Keyboard Batch Session">
+            <img src="assets/img/video-placeholder-tall.png" alt="Keyboard Batch Session" loading="lazy">
+            <div class="perf-overlay">
+              <div class="perf-meta">
+                <span class="perf-badge">Keyboard Batch</span>
+                <h3 class="perf-title">Keyboard Batch Session</h3>
+                <p class="perf-sub">Focused practice with custom notation</p>
+              </div>
+              <span class="perf-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+            </div>
           </div>
-          <div class="yt-caption">4-Student Keyboard Class</div>
         </article>
-        <article class="yt-card" data-yt-key="group_jam">
-          <div class="yt-frame is-placeholder" role="button" aria-disabled="true" aria-label="Play Studio Band Jam Session">
-            <img src="assets/img/video-placeholder.png" alt="Studio Band Jam Session" loading="lazy">
-            <span class="yt-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+        <article class="perf-card" data-yt-key="group_jam">
+          <div class="perf-frame is-placeholder" role="button" aria-disabled="true" aria-label="Play Studio Band Jam">
+            <img src="assets/img/video-placeholder-tall.png" alt="Studio Band Jam" loading="lazy">
+            <div class="perf-overlay">
+              <div class="perf-meta">
+                <span class="perf-badge">Studio Jam</span>
+                <h3 class="perf-title">Studio Band Jam</h3>
+                <p class="perf-sub">Playing along with live rhythm</p>
+              </div>
+              <span class="perf-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+            </div>
           </div>
-          <div class="yt-caption">Studio Band Jam Session</div>
         </article>
+        </div>
+
+        <div class="perf-nav">
+          <button type="button" class="perf-nav-btn" id="perfPrevBtn" aria-label="Previous student clip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button type="button" class="perf-nav-btn" id="perfNextBtn" aria-label="Next student clip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
         </div>
       </div>
     </section>
 
-    <!-- What Happens in the Trial -->
-    <section class="section section-soft">
+    <div class="wave-sep wave-to-page" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,20 C420,48 1020,0 1440,24 L1440,48 L0,48 Z"/></svg>
+  </div>
+
+    <!-- 5. Simple Session Fees (Studio Group Pack Pricing) -->
+    <section class="section" id="fees">
       <div class="container">
-        <h2 class="section-title">What happens in the trial</h2>
-        <p class="section-lead">Leave with real progress on Day 1.</p>
+        <div class="text-center">
+          <h2 class="section-title">Simple session fees</h2>
+          <p class="section-lead">Studio group sessions. No monthly lock-in &mdash; valid for 3 months.</p>
+        </div>
 
-        <div class="trial-stack">
-          <article class="trial-card" style="--idx:0;">
-            <span class="card-num">01</span>
-            <h3>Overview of the instrument</h3>
-            <p>Posture, grip, and essential terms explained simply.</p>
+        <div class="fees-grid">
+          <article class="fee-card">
+            <div class="fee-top">
+              <span class="fee-pack">4 Sessions</span>
+            </div>
+            <div class="fee-price">&#8377;2,500</div>
+            <div class="fee-per">&#8377;625 per session</div>
+            <ul class="fee-list">
+              <li><span class="dot-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Studio group session</span></li>
+              <li><span class="dot-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Valid for 3 months</span></li>
+              <li><span class="dot-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>No monthly compulsion</span></li>
+            </ul>
+            <a href="#book" class="btn btn-sm btn-pill btn-outline">Start with Free Trial</a>
           </article>
 
-          <article class="trial-card" style="--idx:1;">
-            <span class="card-num">02</span>
-            <h3>First song or exercise</h3>
-            <p>Hands-on playing using our printed notes.</p>
-          </article>
-
-          <article class="trial-card highlight" style="--idx:2;">
-            <span class="card-num">03</span>
-            <h3>Custom 6-month roadmap</h3>
-            <p>A personal plan designed around the song you want to play.</p>
+          <article class="fee-card featured">
+            <div class="fee-top">
+              <span class="fee-pack">10 Sessions</span>
+              <span class="fee-pill">Best Value</span>
+            </div>
+            <div class="fee-price">&#8377;5,000</div>
+            <div class="fee-per">&#8377;500 per session</div>
+            <ul class="fee-list">
+              <li><span class="dot-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Studio group session</span></li>
+              <li><span class="dot-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Valid for 3 months</span></li>
+              <li><span class="dot-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>No monthly compulsion</span></li>
+            </ul>
+            <a href="#book" class="btn btn-sm btn-pill btn-primary">Start with Free Trial</a>
           </article>
         </div>
+
+        <p class="fee-note">Your first trial class is free &mdash; choose a session pack only if you love the experience.</p>
       </div>
     </section>
 
-    <!-- Simple 1-Step Booking Form -->
-    <section class="section" id="book">
+    <!-- 6. Simple 1-Step Booking Form -->
+    <section class="section" id="book" style="padding-top: 0;">
       <div class="container">
         <div class="book-card">
           <h2 class="section-title">Book a Free Trial Class</h2>
@@ -236,14 +368,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
 
-            <button type="submit" class="btn btn-lg btn-primary" id="btnSubmitLead">Book a Free Trial Class</button>
+            <button type="submit" class="btn btn-lg btn-pill btn-primary" id="btnSubmitLead">Book a Free Trial Class</button>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- Separate Google Maps & Studio Address Section -->
-    <section class="section section-soft" id="location">
+    <div class="wave-sep wave-to-band" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,28 C360,52 1080,0 1440,28 L1440,48 L0,48 Z"/></svg>
+  </div>
+
+    <!-- 7. Separate Google Maps & Studio Address Section -->
+    <section class="section section-band" id="location">
       <div class="container">
         <h2 class="section-title">Studio location</h2>
         <p class="section-lead">Visit us in Poonam Nagar, Andheri East.</p>
@@ -261,8 +397,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="map-details">
             <h3>Think Musical</h3>
             <p>Shop 35, Avillion Greenfields, JVLR Road, Poonam Nagar, Andheri East, Mumbai 400093</p>
-            <div class="map-hours">Mon–Sat: 10 AM – 10 PM<br>Sun: 10 AM – 5 PM</div>
-            <a href="https://shorturl.at/KqP1a" target="_blank" rel="noopener" class="btn btn-sm btn-outline map-cta">
+            <div class="map-hours">Mon&ndash;Sat: 10 AM &ndash; 10 PM<br>Sun: 10 AM &ndash; 5 PM</div>
+            <a href="https://shorturl.at/KqP1a" target="_blank" rel="noopener" class="btn btn-sm btn-pill btn-outline map-cta">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
               <span>Get Directions</span>
             </a>
@@ -285,6 +421,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </nav>
     </div>
   </footer>
+
+  <!-- Floating Bottom Trial Bar (Reveals after scrolling past hero CTA, hides at form) -->
+  <div class="floating-cta" id="floatingCta" aria-hidden="true">
+    <div class="floating-cta-copy">
+      <span class="floating-cta-title">Book a Free Trial Class</span>
+      <span class="floating-cta-sub">45 min &middot; 1:1 with Expert</span>
+    </div>
+    <a href="#book" class="floating-cta-btn">Book now</a>
+  </div>
 
   <script src="app.js"></script>
 </body>

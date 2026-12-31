@@ -1,18 +1,17 @@
-/* Think Musical — Clean Mobile-First Controller */
+/* Think Musical — Clean Mobile-First Controller (v4) */
 window.dataLayer = window.dataLayer || [];
 
 const TM_CONFIG = {
   WEB3FORMS_ACCESS_KEY: "b05e858e-fc37-4547-8711-971bc419485c",
   WHATSAPP_PHONE: "918149784158",
 
-  // Paste 11-character YouTube video IDs below tonight.
-  // Blank slots stay visible as clean black video placeholders until an ID is added.
+  // Student performance YouTube IDs (active across index, guitar, and piano pages)
   YOUTUBE_VIDEOS: {
-    believer_duet: "",    // Horizontal guitar + keyboard jam
-    group_jam: "",        // 3-student studio band jam
-    electric_solo: "",    // Electric guitar solo
-    kids_keyboard: "",    // 4-student keyboard class
-    adult_melody: "",     // Adult learner Bollywood melody
+    believer_duet: "_YmkU2a5dhQ",  // Horizontal guitar + keyboard duet
+    group_jam: "iuLXRmzznQU",      // 3-student studio band jam
+    electric_solo: "nm7JYjvlJ6Y",  // Electric guitar solo
+    kids_keyboard: "WGqk7I0m-zw",  // 4-student keyboard class
+    adult_melody: "8aKLBDTAfNU",   // Adult learner Bollywood melody
   }
 };
 
@@ -76,7 +75,47 @@ function initHeroVideo() {
   }
 }
 
-// ---------- Card 3 Video Slot (Stays on clean WhatsApp mock until MP4 exists) ----------
+// ---------- Smart Floating Bottom CTA Bar ----------
+function initFloatingCta() {
+  const bar = document.getElementById("floatingCta");
+  const heroBtn = document.getElementById("heroCta");
+  const bookSection = document.getElementById("book");
+  if (!bar || !heroBtn) return;
+
+  let passedHero = false;
+  let bookVisible = false;
+
+  function syncVisibility() {
+    const show = passedHero && !bookVisible;
+    bar.classList.toggle("is-visible", show);
+    bar.setAttribute("aria-hidden", show ? "false" : "true");
+  }
+
+  if ("IntersectionObserver" in window) {
+    const heroObs = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      passedHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      syncVisibility();
+    }, { threshold: 0 });
+    heroObs.observe(heroBtn);
+
+    if (bookSection) {
+      const bookObs = new IntersectionObserver((entries) => {
+        bookVisible = entries[0].isIntersecting;
+        syncVisibility();
+      }, { threshold: 0.12 });
+      bookObs.observe(bookSection);
+    }
+  } else {
+    window.addEventListener("scroll", () => {
+      passedHero = heroBtn.getBoundingClientRect().bottom < 0;
+      bookVisible = bookSection ? (bookSection.getBoundingClientRect().top < window.innerHeight && bookSection.getBoundingClientRect().bottom > 0) : false;
+      syncVisibility();
+    }, { passive: true });
+  }
+}
+
+// ---------- Card 3 Video Slot (Animated WhatsApp mock until MP4 exists) ----------
 function initProgressCardVideo() {
   const slot = document.querySelector(".wa-media-slot");
   if (!slot) return;
@@ -90,65 +129,161 @@ function initProgressCardVideo() {
   });
 }
 
-// ---------- Subtle Sticky Stack Depth Animation ----------
-function initStackScroll() {
-  const cards = Array.from(document.querySelectorAll(".stack-card"));
-  if (!cards.length) return;
+// ---------- Scroll-Driven Horizontal Glide ("Inside the program" 4 Cards) ----------
+function initHorizontalProgramScroll() {
+  const zone = document.getElementById("programPinZone");
+  const viewport = document.getElementById("programViewport");
+  const track = document.getElementById("programTrack");
+  const dots = Array.from(document.querySelectorAll(".hscroll-dot"));
+  if (!zone || !viewport || !track) return;
+
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) return;
 
   let ticking = false;
-  function updateDepth() {
+  function updateGlide() {
     ticking = false;
-    for (let i = 0; i < cards.length; i += 1) {
-      const next = cards[i + 1];
-      if (!next) {
-        cards[i].style.transform = "scale(1)";
-        cards[i].classList.remove("is-buried");
-        continue;
-      }
-      const curTop = cards[i].getBoundingClientRect().top;
-      const nextTop = next.getBoundingClientRect().top;
-      const dist = nextTop - curTop;
-      const overlapStart = 280;
-      if (dist < overlapStart) {
-        const progress = Math.max(0, Math.min(1, (overlapStart - dist) / overlapStart));
-        const scale = 1 - progress * 0.04;
-        cards[i].style.transform = `scale(${scale.toFixed(3)})`;
-        cards[i].classList.toggle("is-buried", progress > 0.35);
-      } else {
-        cards[i].style.transform = "scale(1)";
-        cards[i].classList.remove("is-buried");
-      }
+    const rect = zone.getBoundingClientRect();
+    const scrollable = Math.max(1, zone.offsetHeight - window.innerHeight);
+    const raw = -rect.top / scrollable;
+    const progress = Math.max(0, Math.min(1, raw));
+
+    const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth + 16);
+    const shiftX = progress * maxShift;
+    track.style.transform = `translate3d(${-shiftX.toFixed(1)}px, 0, 0)`;
+
+    if (dots.length) {
+      const activeIdx = Math.min(dots.length - 1, Math.round(progress * (dots.length - 1)));
+      dots.forEach((d, idx) => d.classList.toggle("active", idx === activeIdx));
     }
   }
 
   window.addEventListener("scroll", () => {
     if (!ticking) {
       ticking = true;
-      window.requestAnimationFrame(updateDepth);
+      window.requestAnimationFrame(updateGlide);
     }
   }, { passive: true });
-  updateDepth();
+  window.addEventListener("resize", updateGlide, { passive: true });
+  updateGlide();
 }
 
-// ---------- Student Performance Clips (Visible Blank Black Placeholder Until YT ID Set) ----------
-function initStudentVideos() {
-  const grid = document.getElementById("studentClipsGrid");
-  if (!grid) return;
+// ---------- Winding Scroll-Draw Path ("What happens in the trial") ----------
+// Syncs the crimson progress line tip and 01/02/03 node fills to the exact center of the screen (50% vh)
+function initTrialJourney() {
+  const wrap = document.getElementById("trialJourney");
+  const activePath = document.getElementById("journeyPathActive");
+  const steps = Array.from(document.querySelectorAll(".journey-step"));
+  if (!wrap || !steps.length) return;
 
-  const cards = Array.from(grid.querySelectorAll(".yt-card"));
+  let pathLen = 0;
+  const pathSamples = [];
+  if (activePath && typeof activePath.getTotalLength === "function") {
+    pathLen = activePath.getTotalLength();
+    activePath.style.strokeDasharray = `${pathLen}`;
+    activePath.style.strokeDashoffset = `${pathLen}`;
+
+    const sampleCount = 240;
+    for (let i = 0; i <= sampleCount; i += 1) {
+      const len = (i / sampleCount) * pathLen;
+      const pt = activePath.getPointAtLength(len);
+      pathSamples.push({ len, x: pt.x, y: pt.y });
+    }
+  }
+
+  function findSpineLenForSvgY(targetSvgY) {
+    if (!pathSamples.length) return 0;
+    let bestLen = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < pathSamples.length; i += 1) {
+      const p = pathSamples[i];
+      const dy = p.y - targetSvgY;
+      const dx = p.x - 200; // central spine x=200 in 0..400 viewBox
+      const d = dy * dy + 0.25 * dx * dx;
+      if (d < bestDist) {
+        bestDist = d;
+        bestLen = p.len;
+      }
+    }
+    return bestLen;
+  }
+
+  let ticking = false;
+  function updateJourney() {
+    ticking = false;
+    const rect = wrap.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const focusY = vh * 0.50; // Exact vertical center of screen
+    const wrapH = Math.max(1, rect.height);
+
+    // Measure actual pixel center of each step's numbered node (01, 02, 03)
+    const anchors = [{ y: rect.top, len: 0 }];
+    steps.forEach((step) => {
+      const node = step.querySelector(".journey-node") || step;
+      const nRect = node.getBoundingClientRect();
+      const nodeCenterY = nRect.top + nRect.height * 0.5;
+
+      // Light up step & reveal card right as its node reaches screen center; reverses when scrolling up
+      step.classList.toggle("is-active", nodeCenterY <= focusY + 12);
+
+      if (pathLen > 0) {
+        const relY = Math.max(0, Math.min(1, (nodeCenterY - rect.top) / wrapH));
+        const nodeLen = Math.max(anchors[anchors.length - 1].len, findSpineLenForSvgY(relY * 860));
+        anchors.push({ y: nodeCenterY, len: nodeLen });
+      }
+    });
+    anchors.push({ y: rect.bottom, len: pathLen });
+
+    if (activePath && pathLen > 0) {
+      let drawnLen = 0;
+      if (focusY <= anchors[0].y) {
+        drawnLen = 0;
+      } else if (focusY >= anchors[anchors.length - 1].y) {
+        drawnLen = pathLen;
+      } else {
+        for (let i = 0; i < anchors.length - 1; i += 1) {
+          const a = anchors[i];
+          const b = anchors[i + 1];
+          if (focusY >= a.y && focusY <= b.y) {
+            const span = Math.max(1, b.y - a.y);
+            const t = (focusY - a.y) / span;
+            drawnLen = a.len + t * (b.len - a.len);
+            break;
+          }
+        }
+      }
+      activePath.style.strokeDashoffset = `${Math.max(0, pathLen - drawnLen).toFixed(1)}`;
+    }
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateJourney);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", updateJourney, { passive: true });
+  updateJourney();
+}
+
+// ---------- Student Performance Clips (Tall Cards + Prev/Next Arrows) ----------
+function initStudentVideos() {
+  const carousel = document.getElementById("studentClipsGrid");
+  if (!carousel) return;
+
+  const cards = Array.from(carousel.querySelectorAll(".perf-card"));
   cards.forEach((card) => {
     const key = card.dataset.ytKey;
     const ytId = (TM_CONFIG.YOUTUBE_VIDEOS[key] || "").trim();
-    const frame = card.querySelector(".yt-frame");
+    const frame = card.querySelector(".perf-frame");
     const img = frame ? frame.querySelector("img") : null;
     if (!frame) return;
 
     if (!ytId) {
-      // Keep visible with blank black image placeholder
       frame.classList.add("is-placeholder");
       frame.setAttribute("aria-disabled", "true");
       frame.removeAttribute("tabindex");
-      if (img) img.src = "assets/img/video-placeholder.png";
+      if (img) img.src = "assets/img/video-placeholder-tall.png";
       return;
     }
 
@@ -170,32 +305,16 @@ function initStudentVideos() {
       }
     }, { once: true });
   });
-}
 
-// ---------- Trial Steps Scroll Reveal ----------
-function initTrialReveal() {
-  const items = Array.from(document.querySelectorAll(".trial-card"));
-  if (!items.length) return;
-
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("in-view"));
-    return;
-  }
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in-view");
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-
-  items.forEach((el) => {
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.95) el.classList.add("in-view");
-    else io.observe(el);
-  });
+  const prevBtn = document.getElementById("perfPrevBtn");
+  const nextBtn = document.getElementById("perfNextBtn");
+  const scrollByCard = (dir) => {
+    const firstCard = cards[0];
+    const step = firstCard ? firstCard.getBoundingClientRect().width + 16 : 300;
+    carousel.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+  if (prevBtn) prevBtn.addEventListener("click", () => scrollByCard(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => scrollByCard(1));
 }
 
 // ---------- WhatsApp Click Tracking ----------
@@ -335,10 +454,11 @@ function initThankYouPage() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initHeroVideo();
+  initFloatingCta();
   initProgressCardVideo();
-  initStackScroll();
+  initHorizontalProgramScroll();
+  initTrialJourney();
   initStudentVideos();
-  initTrialReveal();
   initWhatsAppTracking();
   initBookingForm();
   initThankYouPage();

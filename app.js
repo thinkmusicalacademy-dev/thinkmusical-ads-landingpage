@@ -5,8 +5,8 @@ const TM_CONFIG = {
   WEB3FORMS_ACCESS_KEY: "b05e858e-fc37-4547-8711-971bc419485c",
   WHATSAPP_PHONE: "918149784158",
 
-  // Paste 11-character YouTube video IDs below to reveal the "Hear our students play" section.
-  // Any blank slot stays hidden automatically.
+  // Paste 11-character YouTube video IDs below tonight.
+  // Blank slots stay visible as clean black video placeholders until an ID is added.
   YOUTUBE_VIDEOS: {
     believer_duet: "",    // Horizontal guitar + keyboard jam
     group_jam: "",        // 3-student studio band jam
@@ -130,34 +130,46 @@ function initStackScroll() {
   updateDepth();
 }
 
-// ---------- Student Performance Clips (Auto-hides when YouTube IDs empty) ----------
+// ---------- Student Performance Clips (Visible Blank Black Placeholder Until YT ID Set) ----------
 function initStudentVideos() {
-  const section = document.getElementById("studentClipsSection");
   const grid = document.getElementById("studentClipsGrid");
-  if (!section || !grid) return;
+  if (!grid) return;
 
   const cards = Array.from(grid.querySelectorAll(".yt-card"));
-  let shown = 0;
-
   cards.forEach((card) => {
     const key = card.dataset.ytKey;
     const ytId = (TM_CONFIG.YOUTUBE_VIDEOS[key] || "").trim();
+    const frame = card.querySelector(".yt-frame");
+    const img = frame ? frame.querySelector("img") : null;
+    if (!frame) return;
+
     if (!ytId) {
-      card.style.display = "none";
+      // Keep visible with blank black image placeholder
+      frame.classList.add("is-placeholder");
+      frame.setAttribute("aria-disabled", "true");
+      frame.removeAttribute("tabindex");
+      if (img) img.src = "assets/img/video-placeholder.png";
       return;
     }
-    shown += 1;
-    const frame = card.querySelector(".yt-frame");
-    const img = frame.querySelector("img");
+
+    frame.classList.remove("is-placeholder");
+    frame.removeAttribute("aria-disabled");
+    frame.setAttribute("tabindex", "0");
     if (img) img.src = `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`;
 
-    frame.addEventListener("click", () => {
+    const activate = () => {
       frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0" title="Student performance clip" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       window.dataLayer.push({ event: "student_video_play", video_key: key });
+    };
+
+    frame.addEventListener("click", activate, { once: true });
+    frame.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
     }, { once: true });
   });
-
-  if (shown === 0) section.style.display = "none";
 }
 
 // ---------- Trial Steps Scroll Reveal ----------

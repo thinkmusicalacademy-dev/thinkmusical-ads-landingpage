@@ -7,11 +7,12 @@ const TM_CONFIG = {
 
   // Student performance YouTube IDs (active across index, guitar, and piano pages)
   YOUTUBE_VIDEOS: {
-    believer_duet: "_YmkU2a5dhQ",  // Horizontal guitar + keyboard duet
-    group_jam: "iuLXRmzznQU",      // 3-student studio band jam
-    electric_solo: "nm7JYjvlJ6Y",  // Electric guitar solo
-    kids_keyboard: "WGqk7I0m-zw",  // 4-student keyboard class
-    adult_melody: "8aKLBDTAfNU",   // Adult learner Bollywood melody
+    piano_solo: "ofyd86DZw58",     // Vertical iPhone piano performance
+    kids_keyboard: "nm7JYjvlJ6Y",  // Group kids playing song on keyboard (IMG_9362)
+    electric_solo: "WGqk7I0m-zw",  // Emotive electric guitar solo (IMG_6083)
+    group_jam: "iuLXRmzznQU",      // 3 students (2 guitars + 1 piano) playing Bones (IMG_6752)
+    adult_melody: "8aKLBDTAfNU",   // Girl playing guitar song (IMG_9310)
+    believer_duet: "_YmkU2a5dhQ",  // Horizontal guitar + keyboard duet (Believer, IMG_6219)
   }
 };
 
@@ -169,43 +170,121 @@ function initHorizontalProgramScroll() {
 }
 
 // ---------- Winding Scroll-Draw Path ("What happens in the trial") ----------
-// Syncs the crimson progress line tip and 01/02/03 node fills to the exact center of the screen (50% vh)
+// Dynamically routes the SVG track through open gutters & inter-card gaps (zero overlap on mobile & desktop)
+// and syncs the crimson progress tip + 01/02/03 nodes to the vertical center of the screen (50% vh)
 function initTrialJourney() {
   const wrap = document.getElementById("trialJourney");
+  const svg = wrap ? wrap.querySelector(".journey-svg") : null;
+  const basePath = wrap ? wrap.querySelector(".journey-path-base") : null;
   const activePath = document.getElementById("journeyPathActive");
-  const steps = Array.from(document.querySelectorAll(".journey-step"));
-  if (!wrap || !steps.length) return;
+  const steps = wrap ? Array.from(wrap.querySelectorAll(".journey-step")) : [];
+  if (!wrap || !svg || !basePath || !activePath || !steps.length) return;
 
   let pathLen = 0;
-  const pathSamples = [];
-  if (activePath && typeof activePath.getTotalLength === "function") {
-    pathLen = activePath.getTotalLength();
-    activePath.style.strokeDasharray = `${pathLen}`;
-    activePath.style.strokeDashoffset = `${pathLen}`;
+  let nodeLens = [];
 
-    const sampleCount = 240;
+  function findClosestLength(targetX, targetY, minLen) {
+    if (!pathLen) return 0;
+    const sampleCount = 320;
+    let bestLen = minLen;
+    let bestDist = Infinity;
     for (let i = 0; i <= sampleCount; i += 1) {
       const len = (i / sampleCount) * pathLen;
+      if (len < minLen) continue;
       const pt = activePath.getPointAtLength(len);
-      pathSamples.push({ len, x: pt.x, y: pt.y });
-    }
-  }
-
-  function findSpineLenForSvgY(targetSvgY) {
-    if (!pathSamples.length) return 0;
-    let bestLen = 0;
-    let bestDist = Infinity;
-    for (let i = 0; i < pathSamples.length; i += 1) {
-      const p = pathSamples[i];
-      const dy = p.y - targetSvgY;
-      const dx = p.x - 200; // central spine x=200 in 0..400 viewBox
-      const d = dy * dy + 0.25 * dx * dx;
+      const dx = pt.x - targetX;
+      const dy = pt.y - targetY;
+      const d = dx * dx + dy * dy;
       if (d < bestDist) {
         bestDist = d;
-        bestLen = p.len;
+        bestLen = len;
       }
     }
     return bestLen;
+  }
+
+  function buildJourneyPath() {
+    const wRect = wrap.getBoundingClientRect();
+    const W = Math.max(1, Math.round(wRect.width));
+    const H = Math.max(1, Math.round(wrap.offsetHeight));
+
+    const nodes = steps.map((step) => {
+      const node = step.querySelector(".journey-node") || step;
+      const nRect = node.getBoundingClientRect();
+      return {
+        x: nRect.left - wRect.left + nRect.width * 0.5,
+        y: nRect.top - wRect.top + nRect.height * 0.5,
+      };
+    });
+
+    const cards = steps.map((step) => {
+      const card = step.querySelector(".journey-card") || step;
+      const cRect = card.getBoundingClientRect();
+      return {
+        top: cRect.top - wRect.top,
+        bottom: cRect.bottom - wRect.top,
+      };
+    });
+
+    let d = "";
+    const isDesktopSpine = nodes.length >= 2 && Math.abs(nodes[0].x - nodes[1].x) < 12;
+
+    if (isDesktopSpine) {
+      // Desktop: clean central spine passing dead-center through 01 -> 02 -> 03 inside the 80px center lane
+      const midX = nodes[0].x;
+      const startY = Math.max(0, nodes[0].y - 36);
+      const endY = Math.min(H, cards[cards.length - 1].bottom + 12);
+      d = `M ${midX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${endY.toFixed(1)}`;
+    } else {
+      // Mobile: true snake path traveling down open side gutters and across open horizontal gaps between cards
+      const startY = Math.max(4, nodes[0].y - 28);
+      d = `M ${nodes[0].x.toFixed(1)} ${startY.toFixed(1)}`;
+
+      for (let i = 0; i < nodes.length - 1; i += 1) {
+        const xA = nodes[i].x;
+        const xB = nodes[i + 1].x;
+        const gapTop = cards[i].bottom;
+        const gapBot = cards[i + 1].top;
+        const gapMid = (gapTop + gapBot) * 0.5;
+        const availY = Math.max(10, (gapBot - gapTop) * 0.5 - 4);
+        const availX = Math.max(10, Math.abs(xB - xA) * 0.35);
+        const r = Math.min(22, availY, availX);
+        const dir = xB > xA ? 1 : -1;
+
+        d += ` L ${xA.toFixed(1)} ${(gapMid - r).toFixed(1)}`;
+        d += ` Q ${xA.toFixed(1)} ${gapMid.toFixed(1)}, ${(xA + dir * r).toFixed(1)} ${gapMid.toFixed(1)}`;
+        d += ` L ${(xB - dir * r).toFixed(1)} ${gapMid.toFixed(1)}`;
+        d += ` Q ${xB.toFixed(1)} ${gapMid.toFixed(1)}, ${xB.toFixed(1)} ${(gapMid + r).toFixed(1)}`;
+      }
+
+      // Finish cleanly down the last gutter and curve toward center above the roadmap CTA button
+      const lastNode = nodes[nodes.length - 1];
+      const lastCardBottom = cards[cards.length - 1].bottom;
+      const centerX = W * 0.5;
+      const finishY = Math.min(H - 4, lastCardBottom + 20);
+      const rEnd = Math.min(20, Math.max(8, finishY - lastCardBottom + 8), Math.abs(lastNode.x - centerX) * 0.4);
+      const dirEnd = centerX > lastNode.x ? 1 : -1;
+
+      d += ` L ${lastNode.x.toFixed(1)} ${(finishY - rEnd).toFixed(1)}`;
+      d += ` Q ${lastNode.x.toFixed(1)} ${finishY.toFixed(1)}, ${(lastNode.x + dirEnd * rEnd).toFixed(1)} ${finishY.toFixed(1)}`;
+      d += ` L ${centerX.toFixed(1)} ${finishY.toFixed(1)}`;
+    }
+
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    basePath.setAttribute("d", d);
+    activePath.setAttribute("d", d);
+
+    if (typeof activePath.getTotalLength === "function") {
+      pathLen = activePath.getTotalLength();
+      activePath.style.strokeDasharray = `${pathLen.toFixed(1)}`;
+      nodeLens = [];
+      let prevLen = 0;
+      nodes.forEach((n) => {
+        const l = findClosestLength(n.x, n.y, prevLen);
+        nodeLens.push(l);
+        prevLen = l;
+      });
+    }
   }
 
   let ticking = false;
@@ -214,27 +293,23 @@ function initTrialJourney() {
     const rect = wrap.getBoundingClientRect();
     const vh = window.innerHeight;
     const focusY = vh * 0.50; // Exact vertical center of screen
-    const wrapH = Math.max(1, rect.height);
 
-    // Measure actual pixel center of each step's numbered node (01, 02, 03)
     const anchors = [{ y: rect.top, len: 0 }];
-    steps.forEach((step) => {
+    steps.forEach((step, idx) => {
       const node = step.querySelector(".journey-node") || step;
       const nRect = node.getBoundingClientRect();
       const nodeCenterY = nRect.top + nRect.height * 0.5;
 
-      // Light up step & reveal card right as its node reaches screen center; reverses when scrolling up
+      // Light up step circle & highlight card right as its node reaches screen center; reverses when scrolling up
       step.classList.toggle("is-active", nodeCenterY <= focusY + 12);
 
-      if (pathLen > 0) {
-        const relY = Math.max(0, Math.min(1, (nodeCenterY - rect.top) / wrapH));
-        const nodeLen = Math.max(anchors[anchors.length - 1].len, findSpineLenForSvgY(relY * 860));
-        anchors.push({ y: nodeCenterY, len: nodeLen });
+      if (pathLen > 0 && typeof nodeLens[idx] === "number") {
+        anchors.push({ y: nodeCenterY, len: nodeLens[idx] });
       }
     });
     anchors.push({ y: rect.bottom, len: pathLen });
 
-    if (activePath && pathLen > 0) {
+    if (pathLen > 0) {
       let drawnLen = 0;
       if (focusY <= anchors[0].y) {
         drawnLen = 0;
@@ -256,14 +331,26 @@ function initTrialJourney() {
     }
   }
 
+  const rebuild = () => {
+    buildJourneyPath();
+    updateJourney();
+  };
+
   window.addEventListener("scroll", () => {
     if (!ticking) {
       ticking = true;
       window.requestAnimationFrame(updateJourney);
     }
   }, { passive: true });
-  window.addEventListener("resize", updateJourney, { passive: true });
-  updateJourney();
+  window.addEventListener("resize", rebuild, { passive: true });
+  window.addEventListener("load", rebuild, { passive: true });
+
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(rebuild);
+    ro.observe(wrap);
+  }
+
+  rebuild();
 }
 
 // ---------- Student Performance Clips (Tall Cards + Prev/Next Arrows) ----------
@@ -293,7 +380,7 @@ function initStudentVideos() {
     if (img) img.src = `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`;
 
     const activate = () => {
-      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0" title="Student performance clip" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1" title="Student performance clip" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       window.dataLayer.push({ event: "student_video_play", video_key: key });
     };
 
@@ -345,11 +432,30 @@ function initBookingForm() {
     errBox.classList.add("show");
   }
 
-  form.querySelectorAll(".inst-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      selectedInstrument = chip.dataset.value;
-      form.querySelectorAll(".inst-chip").forEach((c) => c.classList.toggle("selected", c === chip));
+  const options = Array.from(form.querySelectorAll(".inst-option, .inst-chip"));
+  options.forEach((opt) => {
+    opt.addEventListener("click", () => {
+      selectedInstrument = opt.dataset.value;
+      options.forEach((o) => {
+        const active = o === opt;
+        o.classList.toggle("selected", active);
+        o.setAttribute("aria-pressed", active ? "true" : "false");
+      });
       showErr("");
+    });
+  });
+
+  // Graceful fallback for instrument circle photos (.png -> .jpg -> studio fallback)
+  form.querySelectorAll(".inst-avatar img").forEach((img) => {
+    img.addEventListener("error", () => {
+      const stage = Number(img.dataset.errStage || "0");
+      if (stage === 0 && img.dataset.fallbackJpg) {
+        img.dataset.errStage = "1";
+        img.src = img.dataset.fallbackJpg;
+      } else if (stage <= 1 && img.dataset.fallbackStudio) {
+        img.dataset.errStage = "2";
+        img.src = img.dataset.fallbackStudio;
+      }
     });
   });
 

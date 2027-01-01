@@ -130,9 +130,11 @@ function initProgressCardVideo() {
   });
 }
 
-// ---------- Scroll-Driven Horizontal Glide ("Inside the program" 4 Tall Cards) ----------
+// ---------- Scroll-Driven Horizontal Glide ("Inside the program" 4 Full-Screen Cards) ----------
+// Starts gliding right after the "Inside the program" heading scrolls out of frame
 function initHorizontalProgramScroll() {
   const zone = document.getElementById("programPinZone");
+  const sticky = document.getElementById("programSticky");
   const viewport = document.getElementById("programViewport");
   const track = document.getElementById("programTrack");
   const dots = Array.from(document.querySelectorAll(".hscroll-dot"));
@@ -145,11 +147,14 @@ function initHorizontalProgramScroll() {
   function updateGlide() {
     ticking = false;
     const rect = zone.getBoundingClientRect();
-    const scrollable = Math.max(1, zone.offsetHeight - window.innerHeight);
+    const stickyH = sticky ? sticky.offsetHeight : window.innerHeight;
+    const scrollable = Math.max(1, zone.offsetHeight - stickyH);
     const raw = -rect.top / scrollable;
     const progress = Math.max(0, Math.min(1, raw));
 
-    const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth + 16);
+    const padLeft = parseFloat(window.getComputedStyle(viewport).paddingLeft) || 0;
+    const visibleTrackW = Math.max(1, viewport.clientWidth - padLeft);
+    const maxShift = Math.max(0, track.scrollWidth - visibleTrackW);
     const shiftX = progress * maxShift;
     track.style.transform = `translate3d(${-shiftX.toFixed(1)}px, 0, 0)`;
 
@@ -166,6 +171,7 @@ function initHorizontalProgramScroll() {
     }
   }, { passive: true });
   window.addEventListener("resize", updateGlide, { passive: true });
+  window.addEventListener("load", updateGlide, { passive: true });
   updateGlide();
 }
 

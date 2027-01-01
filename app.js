@@ -137,7 +137,6 @@ function initHorizontalProgramScroll() {
   const sticky = document.getElementById("programSticky");
   const viewport = document.getElementById("programViewport");
   const track = document.getElementById("programTrack");
-  const dots = Array.from(document.querySelectorAll(".hscroll-dot"));
   if (!zone || !viewport || !track) return;
 
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -157,11 +156,6 @@ function initHorizontalProgramScroll() {
     const maxShift = Math.max(0, track.scrollWidth - visibleTrackW);
     const shiftX = progress * maxShift;
     track.style.transform = `translate3d(${-shiftX.toFixed(1)}px, 0, 0)`;
-
-    if (dots.length) {
-      const activeIdx = Math.min(dots.length - 1, Math.round(progress * (dots.length - 1)));
-      dots.forEach((d, idx) => d.classList.toggle("active", idx === activeIdx));
-    }
   }
 
   window.addEventListener("scroll", () => {

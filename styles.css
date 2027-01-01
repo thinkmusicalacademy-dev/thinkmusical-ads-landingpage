@@ -418,7 +418,7 @@ p { text-wrap: pretty; }
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 8px 0 8px;
+  padding: 10px 0 10px;
 }
 @media (min-width: 768px) {
   .hscroll-pin-zone { height: 250vh; }
@@ -436,7 +436,7 @@ p { text-wrap: pretty; }
   min-height: 0;
   display: flex;
   align-items: stretch;
-  padding-left: var(--space-3);
+  padding-left: 14px;
   padding-right: 0;
 }
 @media (min-width: 768px) {
@@ -449,9 +449,9 @@ p { text-wrap: pretty; }
   display: flex;
   align-items: stretch;
   height: 100%;
-  gap: var(--space-3);
+  gap: 10px;
   will-change: transform;
-  padding-right: var(--space-3);
+  padding-right: 14px;
 }
 @media (min-width: 768px) {
   .hscroll-track {
@@ -461,10 +461,10 @@ p { text-wrap: pretty; }
   }
 }
 
-/* Mobile: rigid full-screen vertical card from top to bottom (with clean peek of next card) */
+/* Mobile: rigid full-screen vertical card aligned with floating bar (clean peek of next card on right) */
 .program-card {
-  flex: 0 0 calc(100vw - 44px);
-  max-width: 380px;
+  flex: 0 0 calc(100vw - 38px);
+  max-width: 396px;
   height: 100%;
   background: var(--band-card-bg);
   border: 1px solid var(--band-card-border);
@@ -776,6 +776,261 @@ p { text-wrap: pretty; }
   align-items: center;
   justify-content: center;
   color: var(--crimson);
+}
+
+/* ---------- Card 01 Split Design ("Structured Syllabus" — Crimson Cutout + Live HTML Modules + White Copy Half) ---------- */
+.program-card-split {
+  background: #FFFFFF;
+}
+
+.split-media {
+  position: relative;
+  flex: 0 0 49%;
+  min-height: 0;
+  background: linear-gradient(145deg, #D93250 0%, #9B1C2E 58%, #6D0F20 100%);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .split-media {
+    flex: 0 0 326px;
+  }
+}
+
+.split-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left bottom;
+}
+.split-media.split-media-piano .split-hero-img {
+  object-position: 22% bottom;
+}
+
+/* Subtle right-edge depth scrim so white floating module cards pop crisply */
+.split-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(109, 15, 32, 0) 38%, rgba(109, 15, 32, 0.24) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Live Browser-Rendered "4 PROGRESSIVE MODULES" Stack (Razor-Sharp Retina Text) */
+.mod-stack-wrap {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50%;
+  max-width: 184px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.split-media-piano .mod-stack-wrap {
+  top: 43%;
+}
+@media (min-width: 768px) {
+  .mod-stack-wrap {
+    right: 16px;
+    width: 48%;
+    max-width: 192px;
+    gap: 8px;
+  }
+}
+
+.mod-stack-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(70, 8, 18, 0.18);
+}
+
+.mod-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+/* Vertical dashed timeline connecting numbers 1-2-3-4 */
+.mod-list::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 16px;
+  bottom: 16px;
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.55);
+  z-index: 0;
+}
+
+.mod-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  z-index: 1;
+}
+
+.mod-step-num {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mod-pill-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 5px 9px 5px 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 6px 16px rgba(72, 8, 19, 0.24);
+}
+
+.mod-check {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  border-radius: 50%;
+  background: var(--crimson);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mod-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+  min-width: 0;
+}
+.mod-copy small {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+.mod-copy strong {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+
+/* White Lower Half: Strictly 1-line Title, 1-line Subtitle, 2 Single-Line Bullets + Outlined Download Syllabus Button */
+.split-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #FFFFFF;
+  padding: 20px 18px calc(102px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+@media (min-width: 768px) {
+  .split-body {
+    padding: 22px 24px 24px;
+  }
+}
+
+.split-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.45rem, 6.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--crimson);
+  white-space: nowrap;
+}
+
+.split-sub {
+  margin: 0 0 16px;
+  font-size: clamp(0.875rem, 3.85vw, 1rem);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+
+.split-points {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.split-points li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(0.8125rem, 3.55vw, 0.9375rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-700);
+  white-space: nowrap;
+}
+.split-points .program-tick {
+  margin-top: 0;
+}
+
+.btn-syllabus-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--crimson);
+  background: #FFFFFF;
+  color: var(--crimson);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.btn-syllabus-dl:hover {
+  background: var(--rose-tint);
+  transform: translateY(-1px);
+}
+.btn-syllabus-dl:active {
+  transform: scale(0.98);
 }
 
 /* Reduced motion fallback */
@@ -1491,9 +1746,9 @@ p { text-wrap: pretty; }
 /* ---------- Smart Floating Bottom Trial Bar ---------- */
 .floating-cta {
   position: fixed;
-  left: var(--space-3);
-  right: var(--space-3);
-  bottom: var(--space-3);
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
   max-width: 512px;
   margin: 0 auto;
   z-index: 60;

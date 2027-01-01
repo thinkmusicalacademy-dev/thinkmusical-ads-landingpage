@@ -131,7 +131,7 @@ function initProgressCardVideo() {
 }
 
 // ---------- Scroll-Driven Horizontal Glide ("Inside the program" 4 Full-Screen Cards) ----------
-// Starts gliding right after the "Inside the program" heading scrolls out of frame
+// Locks layout metrics on width change only so iOS Safari address-bar expansion never shrinks or twitches cards
 function initHorizontalProgramScroll() {
   const zone = document.getElementById("programPinZone");
   const sticky = document.getElementById("programSticky");
@@ -142,20 +142,34 @@ function initHorizontalProgramScroll() {
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
 
+  let cachedW = 0;
+  let scrollable = 1;
+  let maxShift = 0;
+
+  function measure() {
+    const stickyH = sticky ? sticky.offsetHeight : window.innerHeight;
+    scrollable = Math.max(1, zone.offsetHeight - stickyH);
+    const padLeft = parseFloat(window.getComputedStyle(viewport).paddingLeft) || 0;
+    const visibleTrackW = Math.max(1, viewport.clientWidth - padLeft);
+    maxShift = Math.max(0, track.scrollWidth - visibleTrackW);
+    cachedW = window.innerWidth;
+  }
+
   let ticking = false;
   function updateGlide() {
     ticking = false;
     const rect = zone.getBoundingClientRect();
-    const stickyH = sticky ? sticky.offsetHeight : window.innerHeight;
-    const scrollable = Math.max(1, zone.offsetHeight - stickyH);
     const raw = -rect.top / scrollable;
     const progress = Math.max(0, Math.min(1, raw));
-
-    const padLeft = parseFloat(window.getComputedStyle(viewport).paddingLeft) || 0;
-    const visibleTrackW = Math.max(1, viewport.clientWidth - padLeft);
-    const maxShift = Math.max(0, track.scrollWidth - visibleTrackW);
     const shiftX = progress * maxShift;
     track.style.transform = `translate3d(${-shiftX.toFixed(1)}px, 0, 0)`;
+  }
+
+  function onResize() {
+    // Ignore vertical-only Safari address bar resize events so cards stay 100% locked while scrolling up!
+    if (Math.abs(window.innerWidth - cachedW) <= 2) return;
+    measure();
+    updateGlide();
   }
 
   window.addEventListener("scroll", () => {
@@ -164,8 +178,10 @@ function initHorizontalProgramScroll() {
       window.requestAnimationFrame(updateGlide);
     }
   }, { passive: true });
-  window.addEventListener("resize", updateGlide, { passive: true });
-  window.addEventListener("load", updateGlide, { passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
+  window.addEventListener("load", () => { measure(); updateGlide(); }, { passive: true });
+
+  measure();
   updateGlide();
 }
 
@@ -405,7 +421,8 @@ function initTrialJourney() {
       window.requestAnimationFrame(updateJourney);
     }
   }, { passive: true });
-  window.addEventListener("resize", rebuild, { passive: true });
+  let lastJourneyW = window.innerWidth;
+  window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - lastJourneyW) > 2) { lastJourneyW = window.innerWidth; rebuild(); } }, { passive: true });
   window.addEventListener("load", rebuild, { passive: true });
 
   if ("ResizeObserver" in window) {

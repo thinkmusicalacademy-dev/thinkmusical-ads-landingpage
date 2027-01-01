@@ -385,7 +385,7 @@ p { text-wrap: pretty; }
 .text-center { text-align: center; }
 .text-center .section-lead { margin-left: auto; margin-right: auto; }
 
-/* ---------- Section 2: "Inside the program" — Edge-to-Edge Full-Screen Mobile Cards (Artium Layout) ---------- */
+/* ---------- Section 2: "Inside the program" — Full-Screen Mobile Cards (Top Crimson Title · Zero Scroll-Up Shrink) ---------- */
 .program-band {
   background: var(--band-bg);
   color: var(--band-text);
@@ -409,13 +409,12 @@ p { text-wrap: pretty; }
   position: relative;
   height: 280vh;
 }
-/* 100dvh tracks iOS Safari dynamic address bar so cards ALWAYS stretch from absolute top to bottom! */
+/* Plain 100vh (large viewport height on iOS Safari) NEVER shrinks or twitches when scrolling up! */
 .hscroll-sticky {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100dvh;
-  min-height: 540px;
+  min-height: 560px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -425,7 +424,7 @@ p { text-wrap: pretty; }
   .hscroll-pin-zone { height: 250vh; }
   .hscroll-sticky {
     height: 100vh;
-    min-height: 620px;
+    min-height: 640px;
     justify-content: center;
     padding: var(--space-6) 0 104px;
   }
@@ -462,7 +461,7 @@ p { text-wrap: pretty; }
   }
 }
 
-/* Mobile: card starts at top of screen and fills 100% vertical height down behind floating pill */
+/* Mobile: rigid full-screen vertical card from top to bottom (with clean peek of next card) */
 .program-card {
   flex: 0 0 calc(100vw - 44px);
   max-width: 380px;
@@ -479,27 +478,47 @@ p { text-wrap: pretty; }
   .program-card {
     flex: 0 0 408px;
     max-width: 408px;
-    height: min(100%, 648px);
+    height: min(100%, 664px);
   }
 }
 
-/* Tall visual area fills all newly available screen space with zero side-cropping! */
+/* TOP: Bold brand-crimson card title (eye catches it immediately!) */
+.program-card-top {
+  flex: 0 0 auto;
+  padding: 18px var(--space-4) 12px;
+  background: var(--band-card-bg);
+}
+@media (min-width: 768px) {
+  .program-card-top { padding: 22px var(--space-6) 14px; }
+}
+.program-card-top h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 4.6vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--crimson);
+}
+
+/* MIDDLE: Soft warm-stone studio stage holding crisp PNGs or live Retina iPhone UI */
 .program-card-media {
   flex: 1 1 auto;
   min-height: 0;
-  background: #240E16;
+  background: #EFECE7;
   overflow: hidden;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .program-card-media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
-  background: #240E16;
+  background: #EFECE7;
 }
 .program-card-media video {
   width: 100%;
@@ -508,7 +527,7 @@ p { text-wrap: pretty; }
   object-position: center;
 }
 
-/* Card 3: Crisp Animated iPhone WhatsApp UI (Fills full tall visual area cleanly) */
+/* Card 3: Live Retina iPhone WhatsApp UI on matching soft studio surface */
 .wa-media-slot video { display: block; }
 .wa-media-slot.use-mock video { display: none; }
 .wa-media-slot .iphone-stage { display: none; }
@@ -517,20 +536,20 @@ p { text-wrap: pretty; }
 .iphone-stage {
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at 30% 15%, #4A1726 0%, #240E16 100%);
+  background: linear-gradient(180deg, #EFECE7 0%, #E7E2DC 100%);
   align-items: flex-end;
   justify-content: center;
-  padding: 20px 18px 0;
+  padding: 18px 20px 0;
   overflow: hidden;
 }
 .iphone-shell {
   width: 100%;
-  max-width: 292px;
+  max-width: 288px;
   height: 100%;
   background: #141417;
   border-radius: 34px 34px 0 0;
   padding: 9px 9px 0;
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), inset 0 0 0 1.5px rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22), inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
   display: flex;
   flex-direction: column;
 }
@@ -711,28 +730,20 @@ p { text-wrap: pretty; }
 }
 .ios-msg-meta svg { color: #2563EB; }
 
-/* Card Body: Brand-color short title + 1-line black/white subhead + 2 crisp bullets + floating pill clearance */
+/* BOTTOM: 1-line bold sub-headline + 2 short bullets + generous floating pill clearance */
 .program-card-body {
   flex: 0 0 auto;
-  padding: var(--space-4) var(--space-4) calc(96px + env(safe-area-inset-bottom, 0px));
+  padding: 14px var(--space-4) calc(112px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
+  background: var(--band-card-bg);
 }
 @media (min-width: 768px) {
-  .program-card-body { padding: var(--space-6); }
-}
-
-.program-card-body h3 {
-  margin: 0 0 var(--space-1);
-  font-size: clamp(1.375rem, 2.6vw, 1.625rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: var(--crimson);
+  .program-card-body { padding: var(--space-4) var(--space-6) var(--space-6); }
 }
 
 .program-sub {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-2);
   font-size: var(--text-base);
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -745,7 +756,7 @@ p { text-wrap: pretty; }
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-2);
+  gap: 6px;
 }
 .program-points li {
   display: flex;
@@ -753,7 +764,7 @@ p { text-wrap: pretty; }
   gap: var(--space-2);
   font-size: var(--text-sm);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--band-subtext);
 }
 .program-tick {

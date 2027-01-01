@@ -1,18 +1,18 @@
-/* Think Musical — Clean Mobile-First Controller (v4) */
+/* Think Musical — Clean Mobile-First & Widescreen Controller (v5) */
 window.dataLayer = window.dataLayer || [];
 
 const TM_CONFIG = {
   WEB3FORMS_ACCESS_KEY: "b05e858e-fc37-4547-8711-971bc419485c",
   WHATSAPP_PHONE: "918149784158",
 
-  // Student performance YouTube IDs (active across index, guitar, and piano pages)
+  // Verified Student Performance YouTube IDs (active across index, guitar, and piano pages)
   YOUTUBE_VIDEOS: {
     piano_solo: "ofyd86DZw58",     // Vertical iPhone piano performance
-    kids_keyboard: "nm7JYjvlJ6Y",  // Group kids playing song on keyboard (IMG_9362)
-    electric_solo: "WGqk7I0m-zw",  // Emotive electric guitar solo (IMG_6083)
-    group_jam: "iuLXRmzznQU",      // 3 students (2 guitars + 1 piano) playing Bones (IMG_6752)
-    adult_melody: "8aKLBDTAfNU",   // Girl playing guitar song (IMG_9310)
-    believer_duet: "_YmkU2a5dhQ",  // Horizontal guitar + keyboard duet (Believer, IMG_6219)
+    kids_keyboard: "nm7JYjvlJ6Y",  // Group kids playing song on keyboard
+    electric_solo: "WGqk7I0m-zw",  // Emotive electric guitar solo
+    group_jam: "iuLXRmzznQU",      // 3 students (2 guitars + 1 piano) playing Bones
+    adult_melody: "8aKLBDTAfNU",   // Girl playing guitar song
+    believer_duet: "_YmkU2a5dhQ",  // Horizontal guitar + keyboard duet (Believer)
   }
 };
 
@@ -116,7 +116,7 @@ function initFloatingCta() {
   }
 }
 
-// ---------- Card 3 Video Slot (Animated WhatsApp mock until MP4 exists) ----------
+// ---------- Card 3 Video Slot (Live Retina iPhone WhatsApp UI unless optional MP4 added) ----------
 function initProgressCardVideo() {
   const slot = document.querySelector(".wa-media-slot");
   if (!slot) return;
@@ -130,7 +130,7 @@ function initProgressCardVideo() {
   });
 }
 
-// ---------- Scroll-Driven Horizontal Glide ("Inside the program" 4 Cards) ----------
+// ---------- Scroll-Driven Horizontal Glide ("Inside the program" 4 Tall Cards) ----------
 function initHorizontalProgramScroll() {
   const zone = document.getElementById("programPinZone");
   const viewport = document.getElementById("programViewport");
@@ -169,23 +169,29 @@ function initHorizontalProgramScroll() {
   updateGlide();
 }
 
-// ---------- Winding Scroll-Draw Path ("What happens in the trial") ----------
-// Dynamically routes the SVG track through open gutters & inter-card gaps (zero overlap on mobile & desktop)
-// and syncs the crimson progress tip + 01/02/03 nodes to the vertical center of the screen (50% vh)
+// ---------- Fluid Calligraphy Ribbon ("What happens in the trial") ----------
+// Smooth sweeping cubic Bezier ribbon routed strictly through open side gutters & inter-card gaps
+// (zero card overlap on mobile or desktop), finishing in a musical loop into the finish badge.
+// Syncs ribbon tip, glowing halo dot, and 01/02/03 nodes to exact viewport center (50% vh).
 function initTrialJourney() {
   const wrap = document.getElementById("trialJourney");
   const svg = wrap ? wrap.querySelector(".journey-svg") : null;
   const basePath = wrap ? wrap.querySelector(".journey-path-base") : null;
+  const glowPath = wrap ? wrap.querySelector(".journey-path-glow") : null;
   const activePath = document.getElementById("journeyPathActive");
+  const tipHalo = document.getElementById("journeyTipHalo");
+  const tipDot = document.getElementById("journeyTipDot");
   const steps = wrap ? Array.from(wrap.querySelectorAll(".journey-step")) : [];
+  const finishEl = document.getElementById("journeyFinish");
   if (!wrap || !svg || !basePath || !activePath || !steps.length) return;
 
   let pathLen = 0;
   let nodeLens = [];
+  let finishLen = 0;
 
   function findClosestLength(targetX, targetY, minLen) {
     if (!pathLen) return 0;
-    const sampleCount = 320;
+    const sampleCount = 360;
     let bestLen = minLen;
     let bestDist = Infinity;
     for (let i = 0; i <= sampleCount; i += 1) {
@@ -226,57 +232,88 @@ function initTrialJourney() {
       };
     });
 
-    let d = "";
-    const isDesktopSpine = nodes.length >= 2 && Math.abs(nodes[0].x - nodes[1].x) < 12;
+    const finBadge = finishEl ? finishEl.querySelector(".journey-finish-badge") : null;
+    const finPt = finBadge
+      ? {
+          x: finBadge.getBoundingClientRect().left - wRect.left + finBadge.getBoundingClientRect().width * 0.5,
+          y: finBadge.getBoundingClientRect().top - wRect.top + finBadge.getBoundingClientRect().height * 0.5,
+        }
+      : { x: W * 0.5, y: H - 24 };
 
-    if (isDesktopSpine) {
-      // Desktop: clean central spine passing dead-center through 01 -> 02 -> 03 inside the 80px center lane
-      const midX = nodes[0].x;
-      const startY = Math.max(0, nodes[0].y - 36);
-      const endY = Math.min(H, cards[cards.length - 1].bottom + 12);
-      d = `M ${midX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${endY.toFixed(1)}`;
+    let d = "";
+    const isDesktopCenter = nodes.length >= 2 && Math.abs(nodes[0].x - nodes[1].x) < 12;
+
+    if (isDesktopCenter) {
+      // Desktop: fluid musical calligraphy ribbon weaving gently down the 120px center corridor
+      const cx = nodes[0].x;
+      const sway = 26;
+      const startY = Math.max(2, nodes[0].y - 54);
+      d = `M ${(cx + 38).toFixed(1)} ${startY.toFixed(1)} C ${(cx + 6).toFixed(1)} ${startY.toFixed(1)}, ${cx.toFixed(1)} ${(nodes[0].y - 26).toFixed(1)}, ${cx.toFixed(1)} ${nodes[0].y.toFixed(1)}`;
+
+      for (let i = 0; i < nodes.length - 1; i += 1) {
+        const yA = nodes[i].y;
+        const yB = nodes[i + 1].y;
+        const dy = yB - yA;
+        const dir = i % 2 === 0 ? 1 : -1; // graceful alternating S-sway inside open corridor
+        d += ` C ${(cx + dir * sway).toFixed(1)} ${(yA + dy * 0.34).toFixed(1)}, ${(cx - dir * sway).toFixed(1)} ${(yA + dy * 0.66).toFixed(1)}, ${cx.toFixed(1)} ${yB.toFixed(1)}`;
+      }
+
+      // Decorative sweeping loop below node 03 into the centered finish music badge
+      const yLast = nodes[nodes.length - 1].y;
+      const yLoopMid = (yLast + finPt.y) * 0.52;
+      d += ` C ${(cx + 6).toFixed(1)} ${(yLast + 68).toFixed(1)}, ${(cx + 88).toFixed(1)} ${(yLoopMid + 34).toFixed(1)}, ${(cx + 58).toFixed(1)} ${(yLoopMid - 18).toFixed(1)}`;
+      d += ` C ${(cx + 30).toFixed(1)} ${(yLoopMid - 64).toFixed(1)}, ${(cx - 18).toFixed(1)} ${(yLoopMid + 14).toFixed(1)}, ${finPt.x.toFixed(1)} ${finPt.y.toFixed(1)}`;
     } else {
-      // Mobile: true snake path traveling down open side gutters and across open horizontal gaps between cards
-      const startY = Math.max(4, nodes[0].y - 28);
-      d = `M ${nodes[0].x.toFixed(1)} ${startY.toFixed(1)}`;
+      // Mobile: organic calligraphy ribbon flowing smoothly along open side gutters & sweeping across inter-card gaps
+      const x0 = nodes[0].x;
+      const y0 = nodes[0].y;
+      const entryY = Math.max(4, y0 - 40);
+      // Graceful curved ribbon entry into node 01
+      d = `M ${(x0 - 34).toFixed(1)} ${entryY.toFixed(1)} C ${(x0 - 2).toFixed(1)} ${entryY.toFixed(1)}, ${x0.toFixed(1)} ${(y0 - 20).toFixed(1)}, ${x0.toFixed(1)} ${y0.toFixed(1)}`;
 
       for (let i = 0; i < nodes.length - 1; i += 1) {
         const xA = nodes[i].x;
+        const yA = nodes[i].y;
         const xB = nodes[i + 1].x;
+        const yB = nodes[i + 1].y;
         const gapTop = cards[i].bottom;
         const gapBot = cards[i + 1].top;
         const gapMid = (gapTop + gapBot) * 0.5;
-        const availY = Math.max(10, (gapBot - gapTop) * 0.5 - 4);
-        const availX = Math.max(10, Math.abs(xB - xA) * 0.35);
-        const r = Math.min(22, availY, availX);
-        const dir = xB > xA ? 1 : -1;
+        const midX = (xA + xB) * 0.5;
+        const gutterEdge = i % 2 === 0 ? Math.min(W - 6, xA + 10) : Math.max(6, xA - 10);
 
-        d += ` L ${xA.toFixed(1)} ${(gapMid - r).toFixed(1)}`;
-        d += ` Q ${xA.toFixed(1)} ${gapMid.toFixed(1)}, ${(xA + dir * r).toFixed(1)} ${gapMid.toFixed(1)}`;
-        d += ` L ${(xB - dir * r).toFixed(1)} ${gapMid.toFixed(1)}`;
-        d += ` Q ${xB.toFixed(1)} ${gapMid.toFixed(1)}, ${xB.toFixed(1)} ${(gapMid + r).toFixed(1)}`;
+        // Gentle organic glide down the open side gutter to just above the gap
+        d += ` C ${gutterEdge.toFixed(1)} ${(yA + (gapTop - yA) * 0.5).toFixed(1)}, ${xA.toFixed(1)} ${(gapTop - 16).toFixed(1)}, ${xA.toFixed(1)} ${gapTop.toFixed(1)}`;
+
+        // Fluid S-curve ribbon sweep across the open horizontal gap (zero card overlap!)
+        d += ` C ${xA.toFixed(1)} ${(gapMid + 6).toFixed(1)}, ${(midX + (xA - midX) * 0.35).toFixed(1)} ${(gapMid - 10).toFixed(1)}, ${midX.toFixed(1)} ${gapMid.toFixed(1)}`;
+        d += ` C ${(midX + (xB - midX) * 0.35).toFixed(1)} ${(gapMid + 10).toFixed(1)}, ${xB.toFixed(1)} ${(gapMid - 6).toFixed(1)}, ${xB.toFixed(1)} ${gapBot.toFixed(1)}`;
+
+        // Glide smoothly into next numbered circle
+        d += ` C ${xB.toFixed(1)} ${(gapBot + (yB - gapBot) * 0.5).toFixed(1)}, ${xB.toFixed(1)} ${(yB - 14).toFixed(1)}, ${xB.toFixed(1)} ${yB.toFixed(1)}`;
       }
 
-      // Finish cleanly down the last gutter and curve toward center above the roadmap CTA button
-      const lastNode = nodes[nodes.length - 1];
-      const lastCardBottom = cards[cards.length - 1].bottom;
-      const centerX = W * 0.5;
-      const finishY = Math.min(H - 4, lastCardBottom + 20);
-      const rEnd = Math.min(20, Math.max(8, finishY - lastCardBottom + 8), Math.abs(lastNode.x - centerX) * 0.4);
-      const dirEnd = centerX > lastNode.x ? 1 : -1;
+      // Decorative Artium-style calligraphy loop in open space below Card 3 -> centered music badge
+      const lastN = nodes[nodes.length - 1];
+      const cBot = cards[cards.length - 1].bottom;
+      const gapEndMid = (cBot + finPt.y) * 0.5;
+      const loopRight = Math.min(W - 10, lastN.x + 12);
 
-      d += ` L ${lastNode.x.toFixed(1)} ${(finishY - rEnd).toFixed(1)}`;
-      d += ` Q ${lastNode.x.toFixed(1)} ${finishY.toFixed(1)}, ${(lastNode.x + dirEnd * rEnd).toFixed(1)} ${finishY.toFixed(1)}`;
-      d += ` L ${centerX.toFixed(1)} ${finishY.toFixed(1)}`;
+      d += ` C ${loopRight.toFixed(1)} ${(lastN.y + (cBot - lastN.y) * 0.55).toFixed(1)}, ${lastN.x.toFixed(1)} ${(cBot - 10).toFixed(1)}, ${lastN.x.toFixed(1)} ${(cBot + 6).toFixed(1)}`;
+      d += ` C ${lastN.x.toFixed(1)} ${(gapEndMid + 26).toFixed(1)}, ${(finPt.x + 18).toFixed(1)} ${(gapEndMid - 28).toFixed(1)}, ${(finPt.x + 56).toFixed(1)} ${(gapEndMid + 4).toFixed(1)}`;
+      d += ` C ${(finPt.x + 88).toFixed(1)} ${(gapEndMid + 28).toFixed(1)}, ${(finPt.x + 16).toFixed(1)} ${(finPt.y - 26).toFixed(1)}, ${finPt.x.toFixed(1)} ${finPt.y.toFixed(1)}`;
     }
 
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     basePath.setAttribute("d", d);
+    if (glowPath) glowPath.setAttribute("d", d);
     activePath.setAttribute("d", d);
 
     if (typeof activePath.getTotalLength === "function") {
       pathLen = activePath.getTotalLength();
       activePath.style.strokeDasharray = `${pathLen.toFixed(1)}`;
+      if (glowPath) glowPath.style.strokeDasharray = `${pathLen.toFixed(1)}`;
+
       nodeLens = [];
       let prevLen = 0;
       nodes.forEach((n) => {
@@ -284,6 +321,7 @@ function initTrialJourney() {
         nodeLens.push(l);
         prevLen = l;
       });
+      finishLen = pathLen;
     }
   }
 
@@ -292,7 +330,7 @@ function initTrialJourney() {
     ticking = false;
     const rect = wrap.getBoundingClientRect();
     const vh = window.innerHeight;
-    const focusY = vh * 0.50; // Exact vertical center of screen
+    const focusY = vh * 0.52; // Calibrated right to vertical center of screen
 
     const anchors = [{ y: rect.top, len: 0 }];
     steps.forEach((step, idx) => {
@@ -300,14 +338,22 @@ function initTrialJourney() {
       const nRect = node.getBoundingClientRect();
       const nodeCenterY = nRect.top + nRect.height * 0.5;
 
-      // Light up step circle & highlight card right as its node reaches screen center; reverses when scrolling up
-      step.classList.toggle("is-active", nodeCenterY <= focusY + 12);
+      step.classList.toggle("is-active", nodeCenterY <= focusY + 18);
 
       if (pathLen > 0 && typeof nodeLens[idx] === "number") {
         anchors.push({ y: nodeCenterY, len: nodeLens[idx] });
       }
     });
-    anchors.push({ y: rect.bottom, len: pathLen });
+
+    if (finishEl) {
+      const fBadge = finishEl.querySelector(".journey-finish-badge") || finishEl;
+      const fRect = fBadge.getBoundingClientRect();
+      const fCenterY = fRect.top + fRect.height * 0.5;
+      finishEl.classList.toggle("is-active", fCenterY <= focusY + 26);
+      anchors.push({ y: fCenterY, len: finishLen });
+    } else {
+      anchors.push({ y: rect.bottom, len: pathLen });
+    }
 
     if (pathLen > 0) {
       let drawnLen = 0;
@@ -327,7 +373,24 @@ function initTrialJourney() {
           }
         }
       }
-      activePath.style.strokeDashoffset = `${Math.max(0, pathLen - drawnLen).toFixed(1)}`;
+
+      const offset = Math.max(0, pathLen - drawnLen).toFixed(1);
+      activePath.style.strokeDashoffset = offset;
+      if (glowPath) glowPath.style.strokeDashoffset = offset;
+
+      // Move glowing tip marker along the leading edge of the ribbon
+      if (tipDot && tipHalo) {
+        const showTip = drawnLen > 4 && drawnLen < pathLen - 4;
+        tipDot.style.opacity = showTip ? "1" : "0";
+        tipHalo.style.opacity = showTip ? "1" : "0";
+        if (showTip) {
+          const pt = activePath.getPointAtLength(drawnLen);
+          tipDot.setAttribute("cx", pt.x.toFixed(1));
+          tipDot.setAttribute("cy", pt.y.toFixed(1));
+          tipHalo.setAttribute("cx", pt.x.toFixed(1));
+          tipHalo.setAttribute("cy", pt.y.toFixed(1));
+        }
+      }
     }
   }
 
@@ -397,7 +460,7 @@ function initStudentVideos() {
   const nextBtn = document.getElementById("perfNextBtn");
   const scrollByCard = (dir) => {
     const firstCard = cards[0];
-    const step = firstCard ? firstCard.getBoundingClientRect().width + 16 : 300;
+    const step = firstCard ? firstCard.getBoundingClientRect().width + 16 : 320;
     carousel.scrollBy({ left: dir * step, behavior: "smooth" });
   };
   if (prevBtn) prevBtn.addEventListener("click", () => scrollByCard(-1));
@@ -417,7 +480,7 @@ function initWhatsAppTracking() {
   });
 }
 
-// ---------- Simple 1-Step Booking Form (Name · Age · Instrument) ----------
+// ---------- Simple 1-Step Booking Form (Name · Age · 2-Circle Guitar/Piano Picker) ----------
 function initBookingForm() {
   const form = document.getElementById("trialForm");
   if (!form) return;
@@ -445,7 +508,6 @@ function initBookingForm() {
     });
   });
 
-  // Graceful fallback for instrument circle photos (.png -> .jpg -> studio fallback)
   form.querySelectorAll(".inst-avatar img").forEach((img) => {
     img.addEventListener("error", () => {
       const stage = Number(img.dataset.errStage || "0");

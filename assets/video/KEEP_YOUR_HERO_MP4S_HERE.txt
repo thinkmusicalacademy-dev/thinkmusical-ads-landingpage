@@ -1,0 +1,1 @@
+Do NOT delete your existing hero-index.mp4, hero-guitar.mp4, and hero-piano.mp4 in assets/video/.

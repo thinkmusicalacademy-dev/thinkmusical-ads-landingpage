@@ -146,12 +146,22 @@ function initHorizontalProgramScroll() {
   let scrollable = 1;
   let maxShift = 0;
 
+  const GLIDE_END = 0.84; // Hold the centered last card calmly for the final 16% of scroll before releasing down
+
   function measure() {
     const stickyH = sticky ? sticky.offsetHeight : window.innerHeight;
     scrollable = Math.max(1, zone.offsetHeight - stickyH);
     const padLeft = parseFloat(window.getComputedStyle(viewport).paddingLeft) || 0;
     const visibleTrackW = Math.max(1, viewport.clientWidth - padLeft);
-    maxShift = Math.max(0, track.scrollWidth - visibleTrackW);
+    const lastCard = track.lastElementChild;
+
+    if (window.innerWidth < 768 && lastCard) {
+      // Stop the final card dead-center with equal left & right margins on mobile
+      const centeredLeft = (viewport.clientWidth - lastCard.offsetWidth) * 0.5;
+      maxShift = Math.max(0, (padLeft + lastCard.offsetLeft) - centeredLeft);
+    } else {
+      maxShift = Math.max(0, track.scrollWidth - visibleTrackW);
+    }
     cachedW = window.innerWidth;
   }
 
@@ -159,8 +169,8 @@ function initHorizontalProgramScroll() {
   function updateGlide() {
     ticking = false;
     const rect = zone.getBoundingClientRect();
-    const raw = -rect.top / scrollable;
-    const progress = Math.max(0, Math.min(1, raw));
+    const raw = Math.max(0, Math.min(1, -rect.top / scrollable));
+    const progress = Math.min(1, raw / GLIDE_END);
     const shiftX = progress * maxShift;
     track.style.transform = `translate3d(${-shiftX.toFixed(1)}px, 0, 0)`;
   }

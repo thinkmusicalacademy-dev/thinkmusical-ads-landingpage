@@ -15,7 +15,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body data-page="piano">
   <!-- Google Tag Manager (noscript) -->
@@ -147,19 +147,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   </a>
                 </div>
               </article>
-              <article class="program-card">
-                <div class="program-card-top">
-                  <h3>In-House Notes</h3>
+              <article class="program-card program-card-split program-card-notes">
+                <div class="split-media split-media-notes">
+                  <svg class="notes-ribbon-bg" viewBox="0 0 360 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <path d="M -30 230 C 70 250, 260 220, 295 130 C 325 55, 220 20, 185 88 C 155 148, 285 205, 395 175" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="26" stroke-linecap="round"/>
+                  </svg>
+                  <div class="notes-compare-stage">
+                    <div class="notes-typical-card">
+                      <span class="notes-pill-typical">Typical Notes</span>
+                      <img src="assets/img/card-notes-typical-piano.png?v=10" alt="Dense traditional Happy Birthday piano sheet music" loading="lazy">
+                    </div>
+                    <div class="notes-tm-card">
+                      <span class="notes-pill-tm">Think Musical</span>
+                      <img src="assets/img/card-notes-tm-piano.png?v=10" alt="Think Musical simplified color-coded Happy Birthday piano notes with key names" loading="lazy">
+                    </div>
+                  </div>
                 </div>
-                <div class="program-card-media">
-                  <img src="assets/img/card-notes-piano.png?v=8" alt="Animated color-coded Piano Happy Birthday notation sheet" loading="lazy">
-                </div>
-                <div class="program-card-body">
-                  <p class="program-sub">Sheets built for easy reading</p>
-                  <ul class="program-points">
-                    <li><span class="program-tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Spaced, color-coded notes by teachers</span></li>
-                    <li><span class="program-tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Easy to follow during home practice</span></li>
+                <div class="split-body">
+                  <h3 class="split-title">Simplified Notes</h3>
+                  <p class="split-sub">Notes designed for beginners</p>
+                  <ul class="split-points">
+                    <li><span class="program-tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Easy key names under every note</span></li>
+                    <li><span class="program-tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Color coded phrases for smooth flow</span></li>
                   </ul>
+                  <a href="notes-piano-coming-soon.pdf" class="btn-syllabus-dl" data-cta="download_notes">
+                    <span>Download Notes</span>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </a>
                 </div>
               </article>
               <article class="program-card">
@@ -546,6 +560,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="#book" class="floating-cta-btn">Book now</a>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
